@@ -12,7 +12,7 @@ const features = [
   {
     icon: BadgeDollarSign,
     title: 'Upfront Pricing',
-    description: 'You approve the quote before we touch anything. Flat-rate pricing — no hourly surprises, ever.',
+    description: 'You approve the quote before we touch anything. Flat-rate pricing with no hourly surprises ever.',
   },
   {
     icon: ShieldCheck,
@@ -22,7 +22,7 @@ const features = [
   {
     icon: Wrench,
     title: 'All Brands Serviced',
-    description: 'Carrier, Trane, Lennox, Rheem, Goodman — if it cools or heats, we work on it.',
+    description: 'Carrier, Trane, Lennox, Rheem, Goodman. If it cools or heats, we work on it.',
   },
   {
     icon: BadgeCheck,
@@ -32,7 +32,7 @@ const features = [
   {
     icon: Phone,
     title: '24/7 Emergency Line',
-    description: 'AC dies at midnight in August? We answer. Always. A real person picks up — no voicemail.',
+    description: 'AC dies at midnight in August? We answer. Always. A real person picks up, no voicemail.',
   },
 ]
 
@@ -49,7 +49,7 @@ export default function Features() {
         <AnimatedSection delay={0} className="text-center mb-16">
           <Badge variant="orange">Why CoolFlow</Badge>
           <h2 className="font-extrabold text-white text-3xl md:text-4xl mt-3 mb-4">
-            Every Job Comes With These — Standard
+            Every Job Comes With These. Standard.
           </h2>
           <p className="text-white/60 text-lg max-w-xl mx-auto">
             No upsells. No surprises. This is what every CoolFlow customer gets, every time.

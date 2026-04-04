@@ -17,88 +17,22 @@ interface HeroProps {
   onBookingClick: () => void
 }
 
-const DOT_COLS = 14
-const DOT_ROWS = 16
-
 export default function Hero({ onBookingClick }: HeroProps) {
   return (
     <section className="relative min-h-screen overflow-hidden" style={{ paddingTop: '64px' }}>
-      {/* ── SVG Background ───────────────────────────────────────── */}
-      <svg
-        aria-hidden="true"
+
+      {/* ── Image Background ───────────────────────────────────────── */}
+      <div
         className="absolute inset-0 w-full h-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Base fill */}
-        <rect width="1440" height="900" fill="#1B2A4A" />
-
-        {/* Dot grid — left half */}
-        {Array.from({ length: DOT_ROWS }).map((_, row) =>
-          Array.from({ length: DOT_COLS }).map((_, col) => (
-            <circle
-              key={`dot-${row}-${col}`}
-              cx={col * 32 + 24}
-              cy={row * 32 + 24}
-              r={1}
-              fill="white"
-              fillOpacity={0.04}
-            />
-          )),
-        )}
-
-        {/* Large radial glow — top-right */}
-        <defs>
-          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FF6B2B" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#FF6B2B" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="1150" cy="140" r="400" fill="url(#glowGrad)" />
-
-        {/* House outline — centered-right, subtle */}
-        {/* Roof triangle */}
-        <polygon
-          points="950,340 1100,220 1250,340"
-          fill="#243659"
-          stroke="none"
-        />
-        {/* Walls */}
-        <rect x="970" y="340" width="260" height="200" fill="#243659" />
-        {/* Door */}
-        <rect x="1055" y="430" width="60" height="110" fill="#1B2A4A" />
-
-        {/* AC unit — bottom-right */}
-        <rect x="1240" y="680" width="120" height="70" rx="6" fill="#243659" />
-        <rect x="1250" y="690" width="100" height="50" rx="4" fill="#1B2A4A" />
-        {/* AC vent lines */}
-        {[0, 1, 2, 3, 4].map((i) => (
-          <rect
-            key={`vent-${i}`}
-            x={1258 + i * 18}
-            y="700"
-            width="8"
-            height="30"
-            rx="2"
-            fill="#243659"
-          />
-        ))}
-
-        {/* Air flow curves from AC */}
-        <g stroke="#FF6B2B" strokeOpacity="0.15" strokeWidth="1.5" fill="none">
-          <path d="M 1300 680 Q 1220 600 1100 560" />
-          <path d="M 1290 672 Q 1190 580 1060 550" />
-          <path d="M 1280 665 Q 1160 565 1020 545" />
-          <path d="M 1270 658 Q 1130 545 980 540" />
-          <path d="M 1310 678 Q 1250 610 1150 575" />
-          <path d="M 1320 685 Q 1280 630 1200 600" />
-          <path d="M 1260 652 Q 1100 530 940 530" />
-        </g>
-      </svg>
+        style={{
+          backgroundImage: `url('/Hero pic.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
 
       {/* ── Overlay gradient ─────────────────────────────────────── */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#111D35]/90 via-[#1B2A4A]/80 to-[#1B2A4A]/70" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#111D35]/85 via-[#1B2A4A]/75 to-[#1B2A4A]/65" />
 
       {/* ── Main content ─────────────────────────────────────────── */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen text-center px-6 pt-16 pb-32">
@@ -106,7 +40,7 @@ export default function Hero({ onBookingClick }: HeroProps) {
         {/* 1. Badge */}
         <AnimatedSection delay={0} className="mb-6">
           <Badge variant="orange" className="border-2 border-[#FF6B2B] bg-[#FF6B2B]/20 text-white">
-            Phoenix&apos;s #1 HVAC Service — Since 2009
+            Phoenix&apos;s #1 HVAC Service. Since 2009
           </Badge>
         </AnimatedSection>
 
@@ -121,7 +55,7 @@ export default function Hero({ onBookingClick }: HeroProps) {
         {/* 3. Sub-copy */}
         <AnimatedSection delay={250}>
           <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed text-pretty">
-            From emergency repairs to full installations — Marcus Delgado and the CoolFlow
+            From emergency repairs to full installations. Marcus Delgado and the CoolFlow
             team have kept Phoenix families comfortable since 2009. Licensed. Insured.
             Always on time.
           </p>
@@ -175,6 +109,7 @@ export default function Hero({ onBookingClick }: HeroProps) {
         <ChevronDown className="w-5 h-5 animate-bounce" strokeWidth={1.5} />
         <span>Scroll to explore</span>
       </div>
+
     </section>
   )
 }
